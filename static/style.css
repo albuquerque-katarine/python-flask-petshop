@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-color: #f3f3f3;
+    font-family: Arial, Courier, monospace;
+}
+
+a,
+a:link,
+a:visited,
+a:active,
+button {
+    padding: 5px 10px;
+    font-weight: 600;
+    color: #fff ;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.8rem;
+}
+
+header.header {
+    width: 100%;
+    height: 70px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    background-color: #0d0da8;
+}
+
+main.container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+section.dashboard {
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+div.dashboard-item {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+
+form.form {
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;   
+}
+
+form.form label {
+    display: flex;
+    flex-direction: column;
+}
+
+form.form input {
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+}
+
+form.form button {    
+    background-color: #0d0da8;
+    border: 1px solid #0d0da8;
+}
+
+form.form button:hover {
+    background-color: #1111d2;
+}
+
+section.list {
+    width: 100%;
+    height: auto;
+    padding: 20px 0;
+}
+
+article.list-item {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+
+div.list-item-info h3,
+h5.list-item-info-h5-color {
+    color: #0d0da8;
+}
+
+div.list-item-action {    
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+div.form-action {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+div.form-action a,
+div.form-action button {
+    flex: 2;
+    text-align: center;
+}
+
+a.list-item-action-btn-edit,
+a.form-action-btn-voltar {
+    background-color: #0d0da8;
+    border: 1px solid #0d0da8;
+}
+
+a.list-item-action-btn-edit:hover {
+    background-color: #1111d2;
+    border: 1px solid #1111d2;
+}
+
+button.list-item-action-btn-delete {
+    background-color: #ff0000;
+    border: 1px solid #ff0000;
+}
+
+button.list-item-action-btn-delete:hover {
+    background-color: #d10707;
+    border: 1px solid #d10707;
+}
+
+@media (max-width: 768px) {
+    article.list-item {
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+}

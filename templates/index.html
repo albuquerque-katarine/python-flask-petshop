@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=h1, initial-scale=1.0">
+    <title>Petshop</title>
+    <link rel="stylesheet" href="{{ url_for("static", filename="style.css") }}">
+</head>
+<body>
+    <div class="page">
+
+        <header class="header">
+
+            <h1>Petshop</h1>
+        
+        </header>
+
+        <main class="container">
+
+            <section class="dashboard">
+                
+                <div class="dashboard-item">
+                    
+                    <p>Total de cadastros: <strong>{{ total }}</strong></p>
+                    
+                </div>
+
+            </section>
+
+            <h2>Cadastro de Pets</h2>
+
+            <form action="{{ url_for('cadastrar') }}" method="POST" class="form">
+                
+                <label for="nome_cliente">
+                    Nome do Cliente
+                    <input type="text" name="nome_cliente" id="nome_cliente" required />
+                </label>
+
+                <label for="telefone">
+                    Telefone
+                    <input type="tel" name="telefone" id="telefone" required />
+                </label>
+
+                <label for="email">
+                    E-mail
+                    <input type="email" name="email" id="email" required />
+                </label>
+
+                <label for="nome_pet">
+                    Nome do Pet
+                    <input type="text" name="nome_pet" id="nome_pet" required />
+                </label>
+
+                <label for="especie">
+                    Espécie
+                    <input type="text" name="especie" id="especie" required />
+                </label>
+
+                <label for="raca">
+                    Raça
+                    <input type="text" name="raca" id="raca" required />
+                </label>
+
+                <label for="idade">
+                    Idade
+                    <input type="number" name="idade" id="idade" required />
+                </label>
+
+                <button type="submit">Salvar</button>
+
+            </form>
+
+            <h2>Lista de Pets</h2>
+            
+            <section class="list">
+
+                {% if dados %}
+
+                    {% for item in dados %}
+
+                        <article class="list-item">
+
+                            <div class="list-item-info">
+
+                                <h3>{{ item.nome_pet }}</h3>
+
+                                <p>
+                                    <strong>Espécie:</strong> {{ item.especie }} |
+                                    <strong>Raça:</strong> {{ item.raca }}
+                                </p>
+
+                                <p><strong>Idade:</strong> {{ item.idade }} anos</p>
+
+                                <h5 class="list-item-info-h5-color">
+                                    {{ item.nome_cliente }}
+                                </h5>
+
+                                <h5>{{ item.email }} | {{ item.telefone }}</h5>
+
+                            </div>
+
+                            <div class="list-item-action">
+
+                                <a class="list-item-action-btn-edit"
+                                href="{{ url_for('editar', id=item.id) }}">
+                                    Editar
+                                </a>
+
+                                <form action="{{ url_for('excluir', id=item.id) }}" method="POST"
+                                    onsubmit="return confirm('Deseja excluir este Pet?');">
+
+                                    <button class="list-item-action-btn-delete" type="submit">
+                                        Excluir
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="list-item-vazio">
+                        Não há pets cadastrados.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+
+        </main>
+
+    </div>
+</body>
+</html>

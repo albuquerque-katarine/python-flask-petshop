@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=h1, initial-scale=1.0">
+    <title>Petshop</title>
+    <link rel="stylesheet" href="{{ url_for("static", filename="style.css") }}">
+</head>
+<body>
+    <div class="page">
+
+        <header class="header">
+
+            <h1>Petshop</h1>
+        
+        </header>
+
+        <main class="container">
+
+            <h2>Editar Pet</h2>
+
+            
+            <form action="{{ url_for('editar', id=dado.id) }}" method="POST" class="form">
+
+                <label for="nome_cliente">
+                    Nome do Cliente
+                    <input type="text" value="{{ dado.nome_cliente }}" name="nome_cliente" id="nome_cliente"/>
+                </label>
+
+                <label for="telefone">
+                    Telefone
+                    <input type="tel" value="{{ dado.telefone }}" name="telefone" id="telefone"/>
+                </label>
+
+                <label for="email">
+                    E-mail
+                    <input type="email" value="{{ dado.email }}" name="email" id="email"/>
+                </label>
+
+                <label for="nome_pet">
+                    Nome do Pet
+                    <input type="text" value="{{ dado.nome_pet }}" name="nome_pet" id="nome_pet"/>
+                </label>
+
+                <label for="especie">
+                    Espécie
+                    <input type="text" value="{{ dado.especie }}" name="especie" id="especie"/>
+                </label>
+
+                <label for="raca">
+                    Raça
+                    <input type="text" value="{{ dado.raca }}" name="raca" id="raca"/>
+                </label>
+
+                <label for="idade">
+                    Idade
+                    <input type="number" value="{{ dado.idade }}" name="idade" id="idade"/>
+                </label>
+
+                <div class="form-action">
+                    <button type="submit">Salvar</button>
+                    <a class="form-action-btn-voltar" href="{{ url_for("inicio") }}">Voltar</a>
+                </div>
+
+
+            </form>
+
+            
+        </main>
+
+    </div>
+</body>
+</html>
