@@ -77,7 +77,7 @@ A tabela armazena as seguintes informações:
 ### 1. Clonar o repositório
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/albuquerque-katarine/python-flask-petshop.git
 ```
 
 ### 2. Entrar na pasta do projeto
